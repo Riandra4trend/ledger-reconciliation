@@ -1,0 +1,18 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["ES2023"],
+		"types": ["node"]
+	},
+	"include": [
+		"contracts/src",
+		"shared/src",
+		"ledger/src",
+		"payments/src",
+		"reconciliation/src",
+		"reports/src",
+		"simulator/src",
+		"api/src",
+		"vitest.config.ts"
+	]
+}

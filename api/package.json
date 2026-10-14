@@ -1,0 +1,27 @@
+{
+	"name": "@lr/api",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Hono API on Node: webhooks, imports, reconciliation workbench, exceptions, journals and reports; serves the built web app",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"dev": "cd .. && tsx watch api/src/server.ts",
+		"build": "node scripts/build.mjs"
+	},
+	"dependencies": {
+		"@hono/node-server": "2.1.5",
+		"@lr/contracts": "*",
+		"@lr/ledger": "*",
+		"@lr/payments": "*",
+		"@lr/reconciliation": "*",
+		"@lr/reports": "*",
+		"@lr/shared": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"hono": "4.13.13",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

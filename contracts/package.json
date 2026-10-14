@@ -1,0 +1,15 @@
+{
+	"name": "@lr/contracts",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Domain keys, provider profiles, rupiah and WIB date helpers, and the wire schemas shared by the API and the web app",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@mobily/ts-belt": "3.13.1",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

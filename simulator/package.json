@@ -1,0 +1,25 @@
+{
+	"name": "@lr/simulator",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Deterministic synthetic scenario: signed provider webhooks, settlement reports and bank statements for a fictional merchant",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"seed": "tsx src/cli/seed.ts",
+		"samples": "tsx src/cli/samples.ts"
+	},
+	"dependencies": {
+		"@lr/api": "*",
+		"@lr/contracts": "*",
+		"@lr/ledger": "*",
+		"@lr/payments": "*",
+		"@lr/reconciliation": "*",
+		"@lr/shared": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

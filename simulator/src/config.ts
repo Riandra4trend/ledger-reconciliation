@@ -1,0 +1,67 @@
+import { PROVIDER, type TProvider } from "@lr/contracts";
+
+export const SCENARIO = {
+	SEED: 20_261_013,
+	FIRST_DAY: "2026-10-01",
+	LAST_DAY: "2026-10-11",
+	STATEMENT_SPLIT: "2026-10-07",
+	STATEMENT_END: "2026-10-12",
+	FIRST_REVIEW_DAY: "2026-10-08",
+	SECOND_REVIEW_DAY: "2026-10-13",
+	EXCEPTION_PAGE: 200,
+	NOW: "2026-10-13T02:00:00.000Z",
+	OPENING_BALANCE: 85_000_000,
+	EWALLET_REPORT_LAST_PAYOUT: "2026-10-06",
+	EWALLET_PROVIDER_CUTOFF_HOUR: 23,
+	VA_SAME_DAY_HOUR: 21,
+	LATE_QRIS_BUSINESS_DAY: "2026-10-09",
+	SHORT_QRIS_BUSINESS_DAY: "2026-10-07",
+	SHORT_AMOUNT: 7_500,
+	SURCHARGE_QRIS_BUSINESS_DAY: "2026-10-05",
+	SURCHARGE_BASIS_POINTS: 100,
+	BANK_DUPLICATE_DAY: "2026-10-09",
+	ADMIN_FEE_DAY: "2026-10-05",
+	ADMIN_FEE: 15_000,
+	UNIDENTIFIED_DAY: "2026-10-08",
+	UNIDENTIFIED_AMOUNT: 3_250_000,
+	VA_TRUNCATED_RATE: 0.12,
+	RETRY_RATE: 0.04,
+	EXPIRY_RATE: 0.04,
+	LATE_EVENING_RATE: 0.07,
+} as const;
+
+export type TVolume = {
+	readonly min: number;
+	readonly max: number;
+	readonly amountMin: number;
+	readonly amountMax: number;
+	readonly step: number;
+};
+
+export const DAILY_VOLUME: Readonly<Record<TProvider, TVolume>> = {
+	[PROVIDER.QRIS]: { min: 26, max: 38, amountMin: 15_000, amountMax: 750_000, step: 500 },
+	[PROVIDER.VA]: { min: 8, max: 14, amountMin: 150_000, amountMax: 7_500_000, step: 1_000 },
+	[PROVIDER.EWALLET]: { min: 14, max: 22, amountMin: 20_000, amountMax: 1_200_000, step: 500 },
+};
+
+export const DESCRIPTION = {
+	QRIS_SETTLEMENT: "QRISDEMO STL",
+	EWALLET_SETTLEMENT: "DOMPETDEMO STL",
+	EWALLET_REF: "REF",
+	VA_TRANSFER: "TRF VA",
+	VA_TRUNCATED: "TRF VA PEMBAYARAN TAGIHAN",
+	ADMIN_FEE: "BIAYA ADMINISTRASI BULANAN",
+	INCOMING_TRANSFER: "TRF DARI",
+} as const;
+
+export const ID_PREFIX = {
+	ORDER: "INV-",
+	QRIS_TXN: "QRS-TX-",
+	QRIS_REFUND: "QRS-RF-",
+	QRIS_BATCH: "QRS-",
+	EWALLET_TXN: "ewc_",
+	EWALLET_REFUND: "ewr_",
+	EWALLET_BATCH: "DMP-STL-",
+	VA_PAYMENT: "VA-PAY-",
+	EVENT: "evt_",
+} as const;

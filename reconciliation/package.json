@@ -1,0 +1,20 @@
+{
+	"name": "@lr/reconciliation",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Settlement and bank statement imports, the explainable matching engine and the exception queue",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./testing": "./src/testing.ts"
+	},
+	"dependencies": {
+		"@lr/contracts": "*",
+		"@lr/ledger": "*",
+		"@lr/shared": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"drizzle-orm": "0.45.4",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

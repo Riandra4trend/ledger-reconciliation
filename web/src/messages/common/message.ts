@@ -1,0 +1,77 @@
+import { ERROR_CODE } from "@lr/contracts";
+import { CLIENT_ERROR } from "../../lib/client-error";
+
+export const COMMON_MESSAGE = {
+	APP_NAME: "Ledger & Reconciliation",
+	APP_SHORT: "Ledger",
+	VERSION: (version: string): string => `Version ${version}`,
+	FOOTER: (version: string): string => `Version ${version} · Synthetic demo data`,
+	AS_OF: "As of",
+	LOADING: "Loading",
+	RETRY: "Try again",
+	REFERENCE: "Reference",
+	ERROR_TITLE: "This view could not load",
+	ERROR_REFERENCE: (requestId: string): string => `Reference ${requestId}`,
+	EMPTY_TITLE: "Nothing here yet",
+	CONFIRM: "Confirm",
+	REJECT: "Reject",
+	CANCEL: "Cancel",
+	CLOSE: "Close",
+	OPEN_JOURNAL: "Open journal",
+	VIEW_ALL: "View all",
+	ALL: "All",
+	TOTAL: "Total",
+	DEBIT: "Debit",
+	CREDIT: "Credit",
+	ACCOUNT: "Account",
+	AMOUNT: "Amount",
+	DATE: "Date",
+	DESCRIPTION: "Description",
+	STATUS: "Status",
+	PROVIDER: "Provider",
+	SEARCH: "Search",
+	NONE: "-",
+	SIGNED_IN_AS: "Signed in as",
+	SYNTHETIC_DATA: "Synthetic demo data",
+	MENU: "Menu",
+	PREVIOUS: "Previous",
+	NEXT: "Next",
+	PAGE_OF: (from: number, to: number, total: number): string => `${from}-${to} of ${total}`,
+	DAYS: (days: number): string => `${days} day${days === 1 ? "" : "s"}`,
+} as const;
+
+export const NAV_MESSAGE = {
+	SECTION_RECONCILE: "Reconcile",
+	SECTION_LEDGER: "Ledger",
+	SECTION_SOURCES: "Sources",
+	WORKBENCH: "Workbench",
+	EXCEPTIONS: "Exceptions",
+	JOURNALS: "Journals",
+	REPORTS: "Reports",
+	PAYMENTS: "Payments",
+	IMPORTS: "Imports",
+} as const;
+
+export const ERROR_MESSAGE: Readonly<Record<string, string>> = {
+	[CLIENT_ERROR.NETWORK]: "The server cannot be reached. Check the connection and try again.",
+	[CLIENT_ERROR.UNEXPECTED]: "The server sent an unexpected answer.",
+	[ERROR_CODE.VALIDATION]: "Some fields are missing or invalid.",
+	[ERROR_CODE.NOT_FOUND]: "That record does not exist.",
+	[ERROR_CODE.MATCH_CONFLICT]: "One of these items is already part of another match.",
+	[ERROR_CODE.MATCH_NOT_SUGGESTED]: "This match was already decided by someone else.",
+	[ERROR_CODE.MATCH_INVALID]: "These items cannot be matched together.",
+	[ERROR_CODE.EXCEPTION_ALREADY_RESOLVED]: "This exception was already resolved.",
+	[ERROR_CODE.RESOLUTION_NOT_ALLOWED]: "That resolution does not fit this exception.",
+	[ERROR_CODE.ALREADY_REVERSED]: "This journal has already been reversed.",
+	[ERROR_CODE.REVERSAL_OF_REVERSAL]: "A reversal cannot itself be reversed.",
+	[ERROR_CODE.IMPORT_DUPLICATE_FILE]: "This file has already been imported.",
+	[ERROR_CODE.IMPORT_PARSE_FAILED]: "The file could not be read in the expected format.",
+	[ERROR_CODE.STATEMENT_CHAIN_BROKEN]:
+		"The statement does not continue from the previous one for this account.",
+	[ERROR_CODE.STATEMENT_TOTALS_MISMATCH]: "The statement lines do not add up to its balances.",
+	[ERROR_CODE.SETTLEMENT_TOTALS_MISMATCH]: "A settlement line's gross less fee does not equal its net.",
+	[ERROR_CODE.SETTLEMENT_BATCH_EXISTS]: "A batch in this report was already imported.",
+	[ERROR_CODE.INTERNAL]: "Something went wrong on our side.",
+};
+
+export const FALLBACK_ERROR = "The request did not complete.";

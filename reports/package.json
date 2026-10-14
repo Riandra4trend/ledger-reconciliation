@@ -1,0 +1,20 @@
+{
+	"name": "@lr/reports",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Daily cash position, fee (MDR) analysis per channel and ageing of unreconciled items, all read from the ledger",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@lr/contracts": "*",
+		"@lr/ledger": "*",
+		"@lr/reconciliation": "*",
+		"@lr/shared": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"drizzle-orm": "0.45.4",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

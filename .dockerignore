@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.data
+.env
+.spike
+samples
+coverage
+test-results
+playwright-report
+e2e/test-results
+e2e/.state
+*.tsbuildinfo
+docs/screenshots

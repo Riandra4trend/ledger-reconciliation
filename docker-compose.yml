@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: ledger-reconciliation:0.1.0
+    ports:
+      - "127.0.0.1:8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+      DATABASE_SNAPSHOT: /app/.data/demo.tar
+      WEB_DIST_DIR: /app/web/dist
+    restart: unless-stopped

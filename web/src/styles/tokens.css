@@ -1,0 +1,40 @@
+@theme {
+	--color-ink: #0b2545;
+	--color-ink-raised: #13355f;
+	--color-ink-muted: #4b5d73;
+	--color-ink-subtle: #5d6d82;
+	--color-paper: #f7f9fc;
+	--color-surface: #ffffff;
+	--color-sunken: #eef2f7;
+	--color-line: #dbe2ea;
+	--color-line-strong: #7d8da2;
+	--color-mint: #0f9d7a;
+	--color-mint-soft: #e3f4ef;
+	--color-amber: #c27c0e;
+	--color-amber-soft: #fbf1df;
+	--color-red: #c0362c;
+	--color-red-soft: #fbe9e7;
+	--color-navy-soft: #e6ecf4;
+	--color-sidebar-text: #ffffff;
+	--color-sidebar-muted: #a9b8cc;
+	--color-chart-1: #16416f;
+	--color-chart-2: #3f74b8;
+	--color-chart-3: #8fb3e3;
+	--color-heat-1: #eef3fa;
+	--color-heat-2: #c9daf1;
+
+	--font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+	--text-table: 0.8125rem;
+	--text-table--line-height: 1.25rem;
+	--text-label: 0.75rem;
+	--text-label--line-height: 1rem;
+
+	--radius-sm: 0.25rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+
+	--shadow-card: 0 1px 2px rgb(11 37 69 / 0.06), 0 1px 1px rgb(11 37 69 / 0.04);
+	--shadow-panel: 0 8px 24px rgb(11 37 69 / 0.12);
+}

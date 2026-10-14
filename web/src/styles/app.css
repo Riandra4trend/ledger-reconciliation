@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+	html {
+		color-scheme: light;
+	}
+
+	body {
+		@apply bg-paper font-sans text-ink antialiased;
+		font-feature-settings: "cv11", "ss01";
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+
+	button,
+	[role="button"] {
+		cursor: pointer;
+	}
+
+	button:disabled {
+		cursor: not-allowed;
+	}
+}
+
+@layer components {
+	.num {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1;
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.ref {
+		@apply font-mono text-[0.78rem] tracking-tight;
+	}
+
+	.table-head {
+		@apply bg-sunken text-label font-semibold tracking-wide text-ink-muted uppercase;
+	}
+}

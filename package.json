@@ -1,0 +1,51 @@
+{
+	"name": "ledger-reconciliation",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Double-entry ledger, verified payment webhooks and explainable reconciliation for Indonesian payment channels",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"workspaces": [
+		"contracts",
+		"shared",
+		"ledger",
+		"payments",
+		"reconciliation",
+		"reports",
+		"simulator",
+		"api",
+		"web",
+		"e2e"
+	],
+	"scripts": {
+		"setup": "npm install && node scripts/generate-env.mjs",
+		"env": "node scripts/generate-env.mjs",
+		"dev:api": "npm run dev -w @lr/api",
+		"dev:web": "npm run dev -w @lr/web",
+		"seed": "npm run seed -w @lr/simulator",
+		"samples": "npm run samples -w @lr/simulator",
+		"start": "node --env-file-if-exists=.env api/dist/server.mjs",
+		"preview": "npm run build && npm run start",
+		"lint": "biome check . && node scripts/check-dashes.mjs",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json && tsc -p e2e/tsconfig.json",
+		"test": "vitest run --maxWorkers=2",
+		"test:watch": "vitest --maxWorkers=2",
+		"test:e2e": "npm run test -w @lr/e2e",
+		"screenshots": "npm run screenshots -w @lr/e2e",
+		"build": "npm run build -w @lr/web && npm run build -w @lr/api",
+		"ci": "npm run lint && npm run typecheck && npm test && npm run build"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.15",
+		"@types/node": "24.19.2",
+		"esbuild": "0.28.2",
+		"fast-check": "4.10.2",
+		"tsx": "4.23.15",
+		"typescript": "5.9.3",
+		"vitest": "4.1.11"
+	}
+}
